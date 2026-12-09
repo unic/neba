@@ -86,6 +86,17 @@ public class NebaRequestContextFilter extends RequestContextFilter {
         }
     }
 
+    /**
+     * {@link BackgroundHttpServletRequest} is compiled against Servlet 2.x and does not implement
+     * {@link HttpServletRequest#getDispatcherType()}. Invoking it yields an {@link AbstractMethodError}.
+     * Background requests are never async dispatches, thus they are not asked.
+     */
+    @Override
+    protected boolean isAsyncDispatch(@Nonnull HttpServletRequest request) {
+        return !(IS_BGSERVLETS_PRESENT && request instanceof BackgroundHttpServletRequest)
+                && super.isAsyncDispatch(request);
+    }
+
     private ServletRequestAttributes createServletRequestAttributes(HttpServletRequest request) {
         if (IS_BGSERVLETS_PRESENT && request instanceof BackgroundHttpServletRequest) {
             return new ServletRequestAttributes(new BackgroundServletRequestWrapper(request));

@@ -227,9 +227,6 @@ public class NebaRequestContextFilterTest {
 
     private void withBackgroundRequest() {
         request = mock(BackgroundHttpServletRequest.class);
-        doReturn(REQUEST)
-                .when(request)
-                .getDispatcherType();
     }
 
     private void doFilter() throws ServletException, IOException {

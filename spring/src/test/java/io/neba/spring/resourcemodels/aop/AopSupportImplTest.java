@@ -1,15 +1,10 @@
 package io.neba.spring.resourcemodels.aop;
 
 import org.junit.Test;
-import org.springframework.aop.TargetSource;
 import org.springframework.aop.framework.Advised;
-import org.springframework.cglib.proxy.Enhancer;
+import org.springframework.aop.framework.ProxyFactory;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.doReturn;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.spy;
-import static org.springframework.cglib.proxy.NoOp.INSTANCE;
 
 /**
  * @author Olaf Otto
@@ -25,7 +20,7 @@ public class AopSupportImplTest {
     private AopSupportImpl testee = new AopSupportImpl();
 
     @Test
-    public void testTargetInstanceIsReturnedForAopAdvisedBeans() throws Exception {
+    public void testTargetInstanceIsReturnedForAopAdvisedBeans() {
         withAdvisedModel();
         prepareModelForFieldInjection();
         assertModelForInjectionIsTargetOfAdvisedModel();
@@ -54,18 +49,11 @@ public class AopSupportImplTest {
         this.modelForInjection = this.testee.prepareForFieldInjection(this.model);
     }
 
-    private void withAdvisedModel() throws Exception {
-        Enhancer enhancer = new Enhancer();
-        enhancer.setSuperclass(Model.class);
-        enhancer.setCallback(INSTANCE);
-        enhancer.setInterfaces(new Class[]{Advised.class});
-        Object enhanced = spy(enhancer.create());
-        assertThat(enhanced).isNotNull();
-
-        TargetSource targetSource = mock(TargetSource.class);
-        Model unwrappedBeanInstance = new Model();
-        doReturn(targetSource).when((Advised) enhanced).getTargetSource();
-        doReturn(unwrappedBeanInstance).when(targetSource).getTarget();
-        this.model = enhanced;
+    private void withAdvisedModel() {
+        ProxyFactory factory = new ProxyFactory(new Model());
+        factory.setProxyTargetClass(true);
+        Object proxy = factory.getProxy();
+        assertThat(proxy).isInstanceOf(Advised.class);
+        this.model = proxy;
     }
 }

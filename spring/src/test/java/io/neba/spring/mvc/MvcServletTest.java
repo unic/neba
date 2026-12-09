@@ -63,7 +63,7 @@ public class MvcServletTest {
     private SlingHttpServletResponse response;
     @Mock
     @SuppressWarnings("unused") // injected into testee
-    private ServletConfig servletConfig;
+    private ServletConfig config; // name must match GenericServlet.config: DispatcherServlet mocks are ServletConfigs, too
     @Mock
     @SuppressWarnings("unused") // injected into testee
     private ServletResolver servletResolver;

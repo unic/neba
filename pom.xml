@@ -258,7 +258,7 @@
 			<dependency>
 				<groupId>org.apache.sling</groupId>
 				<artifactId>org.apache.sling.bgservlets</artifactId>
-				<version>1.0.0</version>
+				<version>1.0.8</version>
 				<scope>provided</scope>
 				<exclusions>
 					<exclusion>
