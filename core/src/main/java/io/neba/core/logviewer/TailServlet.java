@@ -31,12 +31,16 @@ import static java.util.concurrent.TimeUnit.SECONDS;
 public class TailServlet extends WebSocketServlet {
     private static final long serialVersionUID = 1326193543519605309L;
 
-    @Reference
     private LogFiles logFiles;
 
     @Override
     public void configure(WebSocketServletFactory factory) {
         factory.getPolicy().setIdleTimeout(SECONDS.toMillis(30));
         factory.setCreator((servletUpgradeRequest, servletUpgradeResponse) -> new TailSocket(logFiles));
+    }
+
+    @Reference
+    public void setLogFiles(LogFiles logFiles) {
+        this.logFiles = logFiles;
     }
 }

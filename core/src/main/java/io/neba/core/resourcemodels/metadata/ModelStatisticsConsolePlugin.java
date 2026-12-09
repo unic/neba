@@ -32,7 +32,7 @@ import java.util.LinkedList;
 import java.util.Map;
 
 import static io.neba.core.util.JsonUtil.toJson;
-import static org.apache.commons.collections.CollectionUtils.find;
+import static org.apache.commons.collections4.CollectionUtils.find;
 import static org.apache.commons.lang3.StringUtils.isBlank;
 import static org.apache.commons.lang3.StringUtils.startsWith;
 import static org.apache.commons.lang3.StringUtils.substringAfter;
@@ -59,7 +59,6 @@ public class ModelStatisticsConsolePlugin extends AbstractWebConsolePlugin {
     private static final String STATISTICS_API_PATH = "/api/statistics";
     private static final String RESET_API_PATH = "/api/reset";
 
-    @Reference
     private ResourceModelMetaDataRegistrar modelMetaDataRegistrar;
 
     @SuppressWarnings("unused")
@@ -204,6 +203,11 @@ public class ModelStatisticsConsolePlugin extends AbstractWebConsolePlugin {
             url = getClass().getResource("/META-INF/consoleplugin/modelstatistics" + internalPath);
         }
         return url;
+    }
+
+    @Reference
+    public void setModelMetaDataRegistrar(ResourceModelMetaDataRegistrar modelMetaDataRegistrar) {
+        this.modelMetaDataRegistrar = modelMetaDataRegistrar;
     }
 
     private void writeHeadNavigation(HttpServletResponse response) throws IOException {

@@ -50,15 +50,10 @@ public class ResourceToModelMapper {
     private final List<ResourceModelPostProcessor> postProcessors = new ArrayList<>();
     private final List<AopSupport> aopSupports = new ArrayList<>();
 
-    @Reference
     private ModelPostProcessor modelPostProcessor;
-    @Reference
     private NestedMappingSupport nestedMappingSupport;
-    @Reference
     private AnnotatedFieldMappers fieldMappers;
-    @Reference
     private PlaceholderVariableResolvers variableResolvers;
-    @Reference
     private ResourceModelMetaDataRegistrar resourceModelMetaDataRegistrar;
 
     /**
@@ -204,5 +199,30 @@ public class ResourceToModelMapper {
             return;
         }
         this.aopSupports.remove(support);
+    }
+
+    @Reference
+    public void setModelPostProcessor(ModelPostProcessor modelPostProcessor) {
+        this.modelPostProcessor = modelPostProcessor;
+    }
+
+    @Reference
+    public void setNestedMappingSupport(NestedMappingSupport nestedMappingSupport) {
+        this.nestedMappingSupport = nestedMappingSupport;
+    }
+
+    @Reference
+    public void setFieldMappers(AnnotatedFieldMappers fieldMappers) {
+        this.fieldMappers = fieldMappers;
+    }
+
+    @Reference
+    public void setVariableResolvers(PlaceholderVariableResolvers variableResolvers) {
+        this.variableResolvers = variableResolvers;
+    }
+
+    @Reference
+    public void setResourceModelMetaDataRegistrar(ResourceModelMetaDataRegistrar resourceModelMetaDataRegistrar) {
+        this.resourceModelMetaDataRegistrar = resourceModelMetaDataRegistrar;
     }
 }

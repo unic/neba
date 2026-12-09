@@ -47,11 +47,8 @@ import static io.neba.core.util.Key.key;
  */
 @Component(service = ResourceModelResolver.class)
 public class ResourceModelResolverImpl implements ResourceModelResolver {
-    @Reference
     private ModelRegistry registry;
-    @Reference
     private ResourceToModelMapper mapper;
-    @Reference
     private RequestScopedResourceModelCache cache;
 
     /**
@@ -123,5 +120,20 @@ public class ResourceModelResolverImpl implements ResourceModelResolver {
         return "nt:unstructured".equals(resourceType) ||
                 "nt:base".equals(resourceType) ||
                 SYNTHETIC_RESOURCETYPE_ROOT.equals(resourceType);
+    }
+
+    @Reference
+    public void setRegistry(ModelRegistry registry) {
+        this.registry = registry;
+    }
+
+    @Reference
+    public void setMapper(ResourceToModelMapper mapper) {
+        this.mapper = mapper;
+    }
+
+    @Reference
+    public void setCache(RequestScopedResourceModelCache cache) {
+        this.cache = cache;
     }
 }

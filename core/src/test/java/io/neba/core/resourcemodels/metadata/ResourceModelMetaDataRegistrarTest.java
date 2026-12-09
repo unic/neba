@@ -19,20 +19,17 @@ package io.neba.core.resourcemodels.metadata;
 import io.neba.core.resourcemodels.mapping.testmodels.OtherTestResourceModel;
 import io.neba.core.resourcemodels.mapping.testmodels.TestResourceModel;
 import io.neba.core.util.OsgiModelSource;
-import java.util.Collection;
-import net.sf.cglib.proxy.NoOp;
+import net.bytebuddy.ByteBuddy;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.junit.MockitoJUnitRunner;
 import org.osgi.framework.Bundle;
 
+import java.util.Collection;
 
-import static net.sf.cglib.proxy.Enhancer.create;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.doReturn;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 /**
  * @author Olaf Otto
@@ -42,7 +39,7 @@ public class ResourceModelMetaDataRegistrarTest {
     private ResourceModelMetaData metadata;
     private Collection<ResourceModelMetaData> allMetaData;
 
-    private long bundleId = 123L;
+    private final long bundleId = 123L;
 
     @InjectMocks
     private ResourceModelMetaDataRegistrar testee;
@@ -80,7 +77,7 @@ public class ResourceModelMetaDataRegistrarTest {
 
     @Test
     public void testAdditionAsCglibProxyTypeAndRetrievalAsUserType() {
-        addModelType(createCglibProxy(TestResourceModel.class));
+        addModelType(createProxyWithCglibNaming(TestResourceModel.class));
         getMetaDataFor(TestResourceModel.class);
         assertMetadataIsNotNull();
     }
@@ -88,14 +85,14 @@ public class ResourceModelMetaDataRegistrarTest {
     @Test
     public void testAdditionAsUserTypeAndRetrievalAsCglibProxyType() {
         addModelType(TestResourceModel.class);
-        getMetaDataFor(createCglibProxy(TestResourceModel.class));
+        getMetaDataFor(createProxyWithCglibNaming(TestResourceModel.class));
         assertMetadataIsNotNull();
     }
 
     @Test
     public void testAdditionAndRetrievalAsCglibProxyType() {
-        addModelType(createCglibProxy(TestResourceModel.class));
-        getMetaDataFor(createCglibProxy(TestResourceModel.class));
+        addModelType(createProxyWithCglibNaming(TestResourceModel.class));
+        getMetaDataFor(createProxyWithCglibNaming(TestResourceModel.class));
         assertMetadataIsNotNull();
     }
 
@@ -142,8 +139,14 @@ public class ResourceModelMetaDataRegistrarTest {
         this.allMetaData = this.testee.get();
     }
 
-    private Class<?> createCglibProxy(Class<TestResourceModel> modelType) {
-        return create(modelType, NoOp.INSTANCE).getClass();
+    private Class<?> createProxyWithCglibNaming(Class<TestResourceModel> modelType) {
+        try (var proxy = new ByteBuddy()
+                .subclass(modelType)
+                .name("ProxyFor$$" + modelType.getName())
+                .make()) {
+            return proxy.load(modelType.getClassLoader())
+                    .getLoaded();
+        }
     }
 
     private void removeBundle() {

@@ -59,10 +59,7 @@ public class JsonViewServlets extends SlingAllMethodsServlet implements BundleLi
     private static final Pattern EXPECTED_MODEL_NAME = compile("[A-z0-9_\\-#]+");
     private static final long serialVersionUID = -7762218328479266916L;
 
-    @Reference
     private ResourceModelResolver modelResolver;
-
-    @Reference
     private NestedMappingSupport nestedMappingSupport;
 
     private Jackson2ModelSerializer serializer;
@@ -184,6 +181,16 @@ public class JsonViewServlets extends SlingAllMethodsServlet implements BundleLi
         // We do not care about the specific type of bundle change but generally assume it may potentially cause
         // classes to change that have been cached in the object mapper.
         refresh();
+    }
+
+    @Reference
+    public void setModelResolver(ResourceModelResolver modelResolver) {
+        this.modelResolver = modelResolver;
+    }
+
+    @Reference
+    public void setNestedMappingSupport(NestedMappingSupport nestedMappingSupport) {
+        this.nestedMappingSupport = nestedMappingSupport;
     }
 
     @ObjectClassDefinition(

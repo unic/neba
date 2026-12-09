@@ -101,9 +101,7 @@ public class ModelRegistryConsolePlugin extends AbstractWebConsolePlugin {
 
     private final Logger logger = LoggerFactory.getLogger(getClass());
 
-    @Reference
     private ResourceResolverFactory resourceResolverFactory;
-    @Reference
     private ModelRegistry registry;
 
     private boolean isComposumConsoleAvailable;
@@ -447,5 +445,15 @@ public class ModelRegistryConsolePlugin extends AbstractWebConsolePlugin {
     private boolean isComposumConsoleAvailable() {
         return stream(this.getBundleContext().getBundles())
                 .anyMatch(b -> b.getSymbolicName().equals("com.composum.core.console"));
+    }
+
+    @Reference
+    public void setResourceResolverFactory(ResourceResolverFactory resourceResolverFactory) {
+        this.resourceResolverFactory = resourceResolverFactory;
+    }
+
+    @Reference
+    public void setRegistry(ModelRegistry registry) {
+        this.registry = registry;
     }
 }

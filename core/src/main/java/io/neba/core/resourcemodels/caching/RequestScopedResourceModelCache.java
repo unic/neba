@@ -71,7 +71,6 @@ public class RequestScopedResourceModelCache implements Filter {
     private final ThreadLocal<SlingHttpServletRequest> requestHolder = new ThreadLocal<>();
     private final Logger logger = LoggerFactory.getLogger(getClass());
 
-    @Reference
     private ResourceModelMetaDataRegistrar metaDataRegistrar;
 
     private Configuration configuration;
@@ -251,6 +250,11 @@ public class RequestScopedResourceModelCache implements Filter {
             return id;
         }
         return resourceResolver;
+    }
+
+    @Reference
+    public void setMetaDataRegistrar(ResourceModelMetaDataRegistrar metaDataRegistrar) {
+        this.metaDataRegistrar = metaDataRegistrar;
     }
 
     @ObjectClassDefinition(name = "NEBA request-scoped resource model cache", description = "Provides a request-scoped resource model cache")

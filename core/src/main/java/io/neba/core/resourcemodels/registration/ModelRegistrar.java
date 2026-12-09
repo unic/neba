@@ -54,11 +54,8 @@ import static org.slf4j.LoggerFactory.getLogger;
 public class ModelRegistrar {
     private final Logger logger = getLogger(getClass());
 
-    @Reference
     private ModelRegistry registry;
-    @Reference
     private ResourceToModelAdapterUpdater resourceToModelAdapterUpdater;
-    @Reference
     private ResourceModelMetaDataRegistrar resourceModelMetaDataRegistrar;
 
     private ServiceTracker<ResourceModelFactory, ResourceModelFactory> tracker;
@@ -121,5 +118,20 @@ public class ModelRegistrar {
         this.registry.removeResourceModels(bundle);
         this.resourceModelMetaDataRegistrar.removeMetadataForModelsIn(bundle);
         this.resourceToModelAdapterUpdater.refresh();
+    }
+
+    @Reference
+    public void setRegistry(ModelRegistry registry) {
+        this.registry = registry;
+    }
+
+    @Reference
+    public void setResourceToModelAdapterUpdater(ResourceToModelAdapterUpdater resourceToModelAdapterUpdater) {
+        this.resourceToModelAdapterUpdater = resourceToModelAdapterUpdater;
+    }
+
+    @Reference
+    public void setResourceModelMetaDataRegistrar(ResourceModelMetaDataRegistrar resourceModelMetaDataRegistrar) {
+        this.resourceModelMetaDataRegistrar = resourceModelMetaDataRegistrar;
     }
 }

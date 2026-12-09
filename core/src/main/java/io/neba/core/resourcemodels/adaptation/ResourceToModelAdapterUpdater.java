@@ -74,9 +74,7 @@ import static org.osgi.framework.Constants.SERVICE_VENDOR;
 public class ResourceToModelAdapterUpdater {
     private final Logger logger = LoggerFactory.getLogger(getClass());
 
-    @Reference
     private ModelRegistry registry;
-    @Reference
     private ResourceToModelAdapter adapter;
 
     private BundleContext context = null;
@@ -190,6 +188,16 @@ public class ResourceToModelAdapterUpdater {
         List<String> classNames = new ArrayList<>(l.size());
         classNames.addAll(l.stream().map(Class::getName).collect(Collectors.toList()));
         return classNames;
+    }
+
+    @Reference
+    public void setRegistry(ModelRegistry registry) {
+        this.registry = registry;
+    }
+
+    @Reference
+    public void setAdapter(ResourceToModelAdapter adapter) {
+        this.adapter = adapter;
     }
 
     @ObjectClassDefinition(name = "NEBA adapter factory", description = "Adapts resources to NEBA models.")

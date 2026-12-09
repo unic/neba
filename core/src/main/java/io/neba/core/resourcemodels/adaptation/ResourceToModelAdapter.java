@@ -43,11 +43,9 @@ import static org.apache.commons.lang3.StringUtils.join;
  */
 @Component(service = ResourceToModelAdapter.class)
 public class ResourceToModelAdapter implements AdapterFactory {
-    @Reference
+
     private ModelRegistry registry;
-    @Reference
     private ResourceToModelMapper mapper;
-    @Reference
     private RequestScopedResourceModelCache cache;
 
     /**
@@ -103,5 +101,20 @@ public class ResourceToModelAdapter implements AdapterFactory {
         // A non-null cached model always means we have something cached - either an empty result (model cannot be mapped)
         // or a non-empty result (model has already been mapped)
         return cachedModel.orElse(null);
+    }
+
+    @Reference
+    public void setRegistry(ModelRegistry registry) {
+        this.registry = registry;
+    }
+
+    @Reference
+    public void setMapper(ResourceToModelMapper mapper) {
+        this.mapper = mapper;
+    }
+
+    @Reference
+    public void setCache(RequestScopedResourceModelCache cache) {
+        this.cache = cache;
     }
 }

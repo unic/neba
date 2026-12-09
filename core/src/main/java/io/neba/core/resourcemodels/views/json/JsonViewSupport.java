@@ -139,7 +139,6 @@ class JsonViewSupport extends SimpleModule {
               See {@link BeanSerializer#asArraySerializer()}
              */
             if ((_objectIdWriter == null)
-                    && (_anyGetterWriter == null)
                     && (_propertyFilterId == null)) {
                 return new BeanAsArraySerializer(this);
             }

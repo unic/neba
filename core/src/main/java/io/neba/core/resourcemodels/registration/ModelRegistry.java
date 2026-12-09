@@ -21,7 +21,7 @@ import io.neba.core.util.Key;
 import io.neba.core.util.MatchedBundlesPredicate;
 import io.neba.core.util.OsgiModelSource;
 import io.neba.core.util.ResolvedModelSource;
-import org.apache.commons.collections.CollectionUtils;
+import org.apache.commons.collections4.CollectionUtils;
 import org.apache.sling.api.resource.Resource;
 import org.osgi.framework.Bundle;
 import org.osgi.service.component.annotations.Component;

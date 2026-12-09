@@ -91,7 +91,6 @@ public class MappableTypeHierarchyChangeListener implements EventHandler {
     private final BlockingQueue<Object> invalidationRequests = new ArrayBlockingQueue<>(1);
     private boolean isShutDown = false;
 
-    @Reference
     private ModelRegistry modelRegistry;
 
     @Activate
@@ -130,5 +129,10 @@ public class MappableTypeHierarchyChangeListener implements EventHandler {
     @Override
     public void handleEvent(Event event) {
         invalidationRequests.offer(event.getProperty(PROPERTY_PATH));
+    }
+
+    @Reference
+    public void setModelRegistry(ModelRegistry modelRegistry) {
+        this.modelRegistry = modelRegistry;
     }
 }

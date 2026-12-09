@@ -64,7 +64,6 @@ public class LogFiles {
         }
     };
 
-    @Reference
     private ConfigurationAdmin configurationAdmin;
 
     private File slingHomeDirectory;
@@ -146,5 +145,10 @@ public class LogFiles {
 
     private Configuration getCommonsLogConfiguration() throws IOException {
         return this.configurationAdmin.getConfiguration(LOG_MANAGER_PID);
+    }
+
+    @Reference
+    public void setConfigurationAdmin(ConfigurationAdmin configurationAdmin) {
+        this.configurationAdmin = configurationAdmin;
     }
 }

@@ -14,10 +14,7 @@ import javax.jcr.nodetype.NodeType;
 import static io.neba.core.util.NodeUtil.geMixinTypes;
 import static io.neba.core.util.NodeUtil.getPrimaryType;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.doReturn;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.spy;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @RunWith(MockitoJUnitRunner.class)
 public class NodeUtilTest {
@@ -86,7 +83,7 @@ public class NodeUtilTest {
         Value[] mixinTypes = new Value[types.length];
 
         for (int i = 0; i < types.length; ++i) {
-            mixinTypes[i] = spy(mock(Value.class));
+            mixinTypes[i] = mock(Value.class);
             doReturn(types[i]).when(mixinTypes[i]).toString();
         }
 
@@ -107,7 +104,7 @@ public class NodeUtilTest {
     private void withMixinTypes(String... types) throws RepositoryException {
         NodeType[] mixinTypes = new NodeType[types.length];
         for (int i = 0; i < types.length; ++i) {
-            mixinTypes[i] = spy(mock(NodeType.class));
+            mixinTypes[i] = mock(NodeType.class);
             doReturn(types[i]).when(mixinTypes[i]).toString();
         }
         when(node.getMixinNodeTypes()).thenReturn(mixinTypes);

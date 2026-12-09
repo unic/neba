@@ -16,7 +16,7 @@
 
 package io.neba.core.resourcemodels.registration;
 
-import org.apache.commons.collections.IteratorUtils;
+import org.apache.commons.collections4.IteratorUtils;
 import org.apache.sling.api.resource.Resource;
 
 import javax.annotation.Nonnull;

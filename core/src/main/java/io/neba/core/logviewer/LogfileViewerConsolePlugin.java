@@ -75,10 +75,7 @@ public class LogfileViewerConsolePlugin extends AbstractWebConsolePlugin {
 
     private boolean isManagingDecoratedObjectFactory = false;
 
-    @Reference
     private TailServlet tailServlet;
-
-    @Reference
     private LogFiles logFiles;
 
     @Override
@@ -272,5 +269,15 @@ public class LogfileViewerConsolePlugin extends AbstractWebConsolePlugin {
     @Override
     public String getLabel() {
         return LABEL;
+    }
+
+    @Reference
+    public void setTailServlet(TailServlet tailServlet) {
+        this.tailServlet = tailServlet;
+    }
+
+    @Reference
+    public void setLogFiles(LogFiles logFiles) {
+        this.logFiles = logFiles;
     }
 }

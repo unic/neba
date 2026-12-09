@@ -17,6 +17,7 @@
 package io.neba.core.resourcemodels.metadata;
 
 import org.apache.commons.io.IOUtils;
+import org.apache.felix.webconsole.servlet.RequestVariableResolver;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -36,6 +37,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
@@ -52,6 +54,8 @@ public class ModelStatisticsConsolePluginTest {
     private HttpServletResponse response;
     @Mock
     private ResourceModelMetaDataRegistrar registrar;
+    @Mock
+    private RequestVariableResolver variableResolver;
 
     private ResourceModelMetaData modelMetaData;
     private List<ResourceModelMetaData> metadataList;
@@ -72,6 +76,9 @@ public class ModelStatisticsConsolePluginTest {
         doReturn(writer)
                 .when(this.response)
                 .getWriter();
+
+        doReturn(this.variableResolver)
+                .when(this.request).getAttribute(RequestVariableResolver.REQUEST_ATTRIBUTE);
 
         doReturn(this.metadataList)
                 .when(this.registrar)

@@ -32,13 +32,9 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.TimeUnit;
 
 import static java.lang.Thread.sleep;
-import static java.lang.Thread.yield;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.doAnswer;
-import static org.mockito.Mockito.isA;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.*;
 
 /**
  * @author Olaf Otto
@@ -104,7 +100,7 @@ public abstract class TailTests {
     }
 
     public void sleepUpTo(long amount, TimeUnit unit) {
-        yield();
+        Thread.yield();
         try {
             sleep(unit.toMillis(amount));
         } catch (InterruptedException e) {

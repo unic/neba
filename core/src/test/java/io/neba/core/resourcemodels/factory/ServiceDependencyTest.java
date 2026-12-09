@@ -105,9 +105,10 @@ public class ServiceDependencyTest {
             resolveService();
         } catch (ModelInstantiationException e) {
             assertThat(e.getMessage()).startsWith(
-                    "Unable to resolve the service dependency " +
-                            "ServiceDependency{serviceType=class io.neba.core.resourcemodels.factory.ServiceDependencyTest$ServiceInterface, filter=@io.neba.api.annotations.Filter(value=(property=name))}, " +
-                            "got more than one matching service instance:");
+                    "Unable to resolve the service dependency ServiceDependency" +
+                            "{serviceType=class io.neba.core.resourcemodels.factory.ServiceDependencyTest$ServiceInterface, " +
+                            "filter=@io.neba.api.annotations.Filter(\"(property=name)\")}," +
+                            " got more than one matching service instance:");
             return;
         }
         fail("There are more that two service instances available for injection, but only one is expected, thus instantiating the model must fail.");

@@ -53,7 +53,7 @@ public class LogFilesTest {
     @Mock
     private Configuration logConfiguration;
     @Mock
-    private Dictionary<?, String> logConfigurationProperties;
+    private Dictionary<String, Object> logConfigurationProperties;
 
     private File slingHomeDirectory;
 
@@ -137,7 +137,7 @@ public class LogFilesTest {
     private void withAdditionalLogfile(String additionalLogfile) throws IOException, InvalidSyntaxException {
         Configuration configuration = mock(Configuration.class);
         @SuppressWarnings("unchecked")
-        Dictionary<?, String> properties = mock(Dictionary.class);
+        Dictionary<String, Object> properties = mock(Dictionary.class);
         String absolutePath = additionalLogfile == null ? null : file(additionalLogfile).getAbsolutePath();
         when(properties.get(eq(ORG_APACHE_SLING_COMMONS_LOG_FILE))).thenReturn(absolutePath);
         when(configuration.getProperties()).thenReturn(properties);
